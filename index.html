@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hof Money</title>
+  <link rel="stylesheet" href="">
+</head>
+<body>
+  <!-- ====== AUTH ====== -->
+  <div id="auth" class="auth">
+    <div class="card">
+      <h1>Hof Money</h1>
+
+      <!-- Toggle -->
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" onclick="switchAuth('login')">Iniciar sesión</button>
+        <button id="tabRegister" class="tab" onclick="switchAuth('register')">Crear cuenta</button>
+      </div>
+
+      <!-- Login -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <input type="email" id="loginEmail" placeholder="Correo" required>
+        <input type="password" id="loginPassword" placeholder="Contraseña" required>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+
+      <!-- Register -->
+      <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+        <input type="text" id="regName" placeholder="Nombre" required>
+        <input type="email" id="regEmail" placeholder="Correo" required>
+        <input type="email" id="regEmail2" placeholder="Confirmar correo" required>
+        <input type="password" id="regPass" placeholder="Contraseña" required minlength="6">
+        <input type="password" id="regPass2" placeholder="Confirmar contraseña" required minlength="6">
+        <button type="submit" class="btn">Crear cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====== APP ====== -->
+  <div id="app" class="app" style="display:none;">
+    <header class="topbar">
+      <div class="brand">🐔 Hof Money 🐄</div>
+      <div class="userbox">
+        <span id="welcomeName"></span>
+        <span>Saldo: <strong id="saldoSpan">0</strong> COP</span>
+        <button class="btn secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <!-- Recarga -->
+    <section class="section">
+      <h2>Recargar Saldo</h2>
+      <a class="btn wompi" href="https://checkout.wompi.co/l/tF8blf" target="_blank" rel="noopener">
+        Recargar con Wompi
+      </a>
+      <p class="hint">Tras recargar en Wompi, vuelve y pulsa “Actualizar Saldo” si ya acreditaste manualmente.</p>
+      <button class="btn ghost" onclick="acreditarSaldoDemo()">Actualizar Saldo (demo)</button>
+    </section>
+
+    <!-- Compra por niveles -->
+    <section class="section">
+      <h2>Comprar Animales por Nivel</h2>
+      <div class="grid">
+        <!-- Recolector -->
+        <div class="card level">
+          <h3>Recolector</h3>
+          <div class="imgs">
+            <img src="https://i.postimg.cc/hPMhCff0/gallina-png.png" alt="Gallina" />
+            <img src="https://i.postimg.cc/rpMZ7phy/Chat-GPT-Image-5-ago-2025-14-07-58.png" alt="Vaca" />
+          </div>
+          <p>Gallina: <strong>$50.000</strong> | Producción diaria: <strong>$2.500</strong></p>
+          <p>Vaca: <strong>$100.000</strong> | Producción diaria: <strong>$5.000</strong></p>
+          <div class="actions">
+            <button class="btn" onclick="comprar('recolector','gallina')">Comprar Gallina</button>
+            <button class="btn" onclick="comprar('recolector','vaca')">Comprar Vaca</button>
+          </div>
+          <p>Mínimo de retiro nivel: <strong>$200.000</strong></p>
+        </div>
+
+        <!-- Mini Granjero -->
+        <div class="card level">
+          <h3>Mini Granjero</h3>
+          <div class="imgs">
+            <img src="https://i.postimg.cc/hPMhCff0/gallina-png.png" alt="Gallina" />
+            <img src="https://i.postimg.cc/rpMZ7phy/Chat-GPT-Image-5-ago-2025-14-07-58.png" alt="Vaca" />
+          </div>
+          <p>Gallina: <strong>$120.000</strong> | Producción diaria: <strong>$6.000</strong></p>
+          <p>Vaca: <strong>$300.000</strong> | Producción diaria: <strong>$17.500</strong></p>
+          <div class="actions">
+            <button class="btn" onclick="comprar('mini','gallina')">Comprar Gallina</button>
+            <button class="btn" onclick="comprar('mini','vaca')">Comprar Vaca</button>
+          </div>
+          <p>Mínimo de retiro nivel: <strong>$550.000</strong></p>
+        </div>
+
+        <!-- Granjero -->
+        <div class="card level">
+          <h3>Granjero</h3>
+          <div class="imgs">
+            <img src="https://i.postimg.cc/hPMhCff0/gallina-png.png" alt="Gallina" />
+            <img src="https://i.postimg.cc/rpMZ7phy/Chat-GPT-Image-5-ago-2025-14-07-58.png" alt="Vaca" />
+          </div>
+          <p>Gallina: <strong>$350.000</strong> | Producción diaria: <strong>$12.500</strong></p>
+          <p>Vaca: <strong>$850.000</strong> | Producción diaria: <strong>$42.000</strong></p>
+          <div class="actions">
+            <button class="btn" onclick="comprar('granjero','gallina')">Comprar Gallina</button>
+            <button class="btn" onclick="comprar('granjero','vaca')">Comprar Vaca</button>
+          </div>
+          <p>Mínimo de retiro nivel: <strong>$1.200.000</strong></p>
+        </div>
+
+        <!-- Macro Granjero -->
+        <div class="card level">
+          <h3>Macro Granjero</h3>
+          <div class="imgs">
+            <img src="https://i.postimg.cc/hPMhCff0/gallina-png.png" alt="Gallina" />
+            <img src="https://i.postimg.cc/rpMZ7phy/Chat-GPT-Image-5-ago-2025-14-07-58.png" alt="Vaca" />
+          </div>
+          <p>Gallina: <strong>$660.000</strong> | Producción diaria: <strong>$30.000</strong></p>
+          <p>Vaca: <strong>$1.800.000</strong> | Producción diaria: <strong>$80.000</strong></p>
+          <div class="actions">
+            <button class="btn" onclick="comprar('macro','gallina')">Comprar Gallina</button>
+            <button class="btn" onclick="comprar('macro','vaca')">Comprar Vaca</button>
+          </div>
+          <p>Mínimo de retiro nivel: <strong>$2.500.000</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumen -->
+    <section class="section">
+      <h2>Mis Animales</h2>
+      <div class="summary">
+        <div>
+          <h4>Recolector</h4>
+          <p>Gallinas: <span id="c_rec_g">0</span> | Vacas: <span id="c_rec_v">0</span></p>
+          <p>Producción acumulada: $<span id="p_rec">0</span></p>
+        </div>
+        <div>
+          <h4>Mini Granjero</h4>
+          <p>Gallinas: <span id="c_min_g">0</span> | Vacas: <span id="c_min_v">0</span></p>
+          <p>Producción acumulada: $<span id="p_min">0</span></p>
+        </div>
+        <div>
+          <h4>Granjero</h4>
+          <p>Gallinas: <span id="c_gra_g">0</span> | Vacas: <span id="c_gra_v">0</span></p>
+          <p>Producción acumulada: $<span id="p_gra">0</span></p>
+        </div>
+        <div>
+          <h4>Macro Granjero</h4>
+          <p>Gallinas: <span id="c_mac_g">0</span> | Vacas: <span id="c_mac_v">0</span></p>
+          <p>Producción acumulada: $<span id="p_mac">0</span></p>
+        </div>
+      </div>
+
+      <button class="btn ghost" onclick="recolectarHoy()">➕ Recolectar producción de hoy</button>
+      <p class="hint">Este botón suma la producción diaria de tus animales a tu acumulado por nivel (sin temporizadores).</p>
+    </section>
+
+    <!-- Retiro -->
+    <section class="section">
+      <h2>Retirar Ganancias</h2>
+      <label for="nivelRetiro">Selecciona nivel para retirar:</label>
+      <select id="nivelRetiro">
+        <option value="recolector">Recolector (mín. $200.000)</option>
+        <option value="mini">Mini Granjero (mín. $550.000)</option>
+        <option value="granjero">Granjero (mín. $1.200.000)</option>
+        <option value="macro">Macro Granjero (mín. $2.500.000)</option>
+      </select>
+      <button class="btn" onclick="retirar()">Solicitar retiro</button>
+      <p class="hint">El retiro se descuenta del acumulado de ese nivel y se acredita a tu saldo.</p>
+    </section>
+  </div>
+
+  <script src=""></script>
+</body>
+</html>
